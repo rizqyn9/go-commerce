@@ -1,0 +1,64 @@
+openapi: 3.0.0
+info:
+  title: Go-Commerce API
+  description: Simple e-commerce backend built with Go, Fiber, GORM & oapi-codegen
+  version: 1.0.0
+  contact:
+    name: Your Name
+    url: https://github.com/rizqyn9/go-commerce
+
+servers:
+  - url: http://localhost:8080
+    description: Local development
+
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      summary: Health Check
+      description: Returns API health status and database connection check
+      tags:
+        - System
+      responses:
+        "200":
+          description: API is healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+        "503":
+          description: Service unavailable (e.g., database down)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+components:
+  schemas:
+    HealthResponse:
+      type: object
+      required:
+        - status
+        - timestamp
+        - version
+      properties:
+        status:
+          type: string
+          example: OK
+
+    ErrorResponse:
+      type: object
+      required:
+        - error
+        - timestamp
+      properties:
+        error:
+          type: string
+          example: "database connection failed"
+        timestamp:
+          type: string
+          format: date-time
+
+tags:
+  - name: System
+    description: System endpoints
